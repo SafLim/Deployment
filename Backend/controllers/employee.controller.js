@@ -1,4 +1,7 @@
 import employeeModel from "../models/employee.model.js";
+
+
+//Adding employee
 export async function createEmployee(req, res) {
   try {
     //1. Extract the data
@@ -43,4 +46,50 @@ export async function createEmployee(req, res) {
     console.log("Error:", error);
     res.status(500).json({message:"Internal Server Error."});
   }
+}
+
+
+
+
+//Function to get all the employee data
+export async function getAllEmployees(req,res){
+    try {
+        const allEmployee= await employeeModel.find();
+
+        if(allEmployee.length ===0){
+            return res.status(400).json({message:"No employee record found"});
+        }
+        res.status(200).json({message:"Data found.", data:allEmployee})
+    } catch (error) {
+        console.log("Error while getting employee data:", error);
+        res.status(500).json({message:"Internal Server Error"});
+    }
+}
+
+
+
+
+
+//Function to get employee by ID
+export async function getEmployeeById(req,res){
+    try {
+        //1. Extract employee ID from request parameters(req.params.id)
+        const id=req.params.id;
+        //const {id}= req.params;
+
+        //2. Use EmployeeModel.findById(id) to get the record.
+        const employee= await employeeModel.findById(id);
+
+
+        //3. IF not found, return_404 with a message
+        if(!employee){
+            return res.status(404).json({message:"Employee not found."});
+        }
+
+        //4. If found, return the employee data with status 200
+        res.status(200).json({message:"Data of that employee found.",data:employee});
+    } catch (error) {
+        console.log("Error while getting employee by ID:", error);
+        res.status(500).json({message:"Internal Server Error"});
+    }
 }

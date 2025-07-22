@@ -3,7 +3,7 @@ import morgan from "morgan";
 import mongoose from "mongoose"; // Importing mongoose
 
 import dotenv from "dotenv"; // importing dotenv
-import { createEmployee } from "./controllers/employee.controller.js";
+import { createEmployee, getAllEmployees, getEmployeeById } from "./controllers/employee.controller.js";
 dotenv.config(); // Configuring .env file
 
 const app = express();
@@ -21,8 +21,18 @@ app.get("/", (req, res) => {
 
 
 
+
+//employee ko routes
 app.post("/employee/create", createEmployee);
 //two parameters: one is path second is when that path is taken which fucntion should run....route and handler
+
+app.get("/employee/getAllEmployees", getAllEmployees);
+//same ting as above but js for extracting all the employees from the db
+
+app.get("/employee/getAllEmployees/:id", getEmployeeById);
+//colon id cuz id is dynamic as in it keeps on changing re
+
+
 
 
 
